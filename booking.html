@@ -122,6 +122,9 @@
     </footer>
 
     <script>
+        const dateInput = document.getElementById('date');
+        dateInput.min = new Date().toISOString().split('T')[0];
+
         document.getElementById('bookingForm').addEventListener('submit', function(event) {
             event.preventDefault();
 
@@ -137,7 +140,7 @@
             const summaryText = `Destination: ${destination}<br>
                                  Date: ${date}<br>
                                  Number of Guests: ${guests}<br>
-                                 Total Budget: $${totalBudget}`;
+                                 Total Budget: ₹${totalBudget.toLocaleString('en-IN')}`;
 
             document.getElementById('summary').innerHTML = summaryText;
             document.getElementById('result').style.display = 'block';

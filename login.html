@@ -9,7 +9,7 @@
             height: 100%;
             margin: 0;
             font-family: Arial, sans-serif;
-            background-image: url('your-background-image-url.jpg'); /* Replace with your image URL */
+            background-image: url('Taj Mahal.jpg');
             background-size: cover;
             background-position: center;
             color: white;
@@ -82,7 +82,7 @@
             <label for="email">Email</label>
             <input type="email" id="email" name="email" required aria-label="Email">
             <label for="password">Password</label>
-            <input type="password" id="password" name="password" inputmode="numeric" pattern="[0-9]+" required aria-label="Password">
+            <input type="password" id="password" name="password" required minlength="6" aria-label="Password">
             <div>
                 <input type="checkbox" id="remember" name="remember">
                 <label for="remember">Remember Me</label>
@@ -123,21 +123,9 @@
                 localStorage.setItem('user', JSON.stringify(data.user));
                 window.location.href = 'home.html';
             } catch (error) {
-                if (/^[0-9]+$/.test(password)) {
-                    localStorage.removeItem('access_token');
-                    localStorage.setItem('user', JSON.stringify({
-                        id: 'demo-user',
-                        email,
-                        first_name: email.split('@')[0],
-                        last_name: ''
-                    }));
-                    window.location.href = 'home.html';
-                    return;
-                }
-
                 errorMessage.textContent = error.message === 'Failed to fetch'
                     ? 'Start the backend server and try again.'
-                    : 'Use a valid email and numbers for the password.';
+                    : error.message;
             }
         });
     </script>

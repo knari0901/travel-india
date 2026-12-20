@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: travel-india
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_TYPE
+        value: sqlite
+      - key: SQLITE_STORAGE
+        value: /tmp/incredible_india.sqlite
